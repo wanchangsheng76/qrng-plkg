@@ -1,0 +1,117 @@
+CS_QRNG = 6.22 bps/Hz
+
+============================================================
+E0/E3: Static Baseline vs QRNG — Secrecy Capacity
+============================================================
+
+[E0] Static baseline (no randomization)...
+  Round     0/50000  raw H_min=5.485  filt H_min=5.555
+  Round  5000/50000  raw H_min=6.000  filt H_min=5.233
+  Round 10000/50000  raw H_min=5.637  filt H_min=5.233
+  Round 15000/50000  raw H_min=5.807  filt H_min=4.970
+  Round 20000/50000  raw H_min=5.637  filt H_min=5.555
+  Round 25000/50000  raw H_min=5.485  filt H_min=5.233
+  Round 30000/50000  raw H_min=5.348  filt H_min=5.233
+  Round 35000/50000  raw H_min=5.485  filt H_min=4.970
+  Round 40000/50000  raw H_min=5.485  filt H_min=4.970
+  Round 45000/50000  raw H_min=5.485  filt H_min=4.970
+
+[E3] QRNG-driven scheme...
+[QRNG] Loaded 131.1 MB (1048.6 Mbit) from ../量子随机数发生器的随机数QRNG.dat
+[QRNG] Quick check: mean=127.7 (expected ~127.5), std=74.0 (expected ~73.9)
+  Round     0/50000  C_s=6.22 bps/Hz
+  Round  5000/50000  C_s=6.22 bps/Hz
+  Round 10000/50000  C_s=6.22 bps/Hz
+  Round 15000/50000  C_s=6.22 bps/Hz
+  Round 20000/50000  C_s=6.22 bps/Hz
+  Round 25000/50000  C_s=6.22 bps/Hz
+  Round 30000/50000  C_s=6.22 bps/Hz
+  Round 35000/50000  C_s=6.22 bps/Hz
+  Round 40000/50000  C_s=6.22 bps/Hz
+  Round 45000/50000  C_s=6.22 bps/Hz
+
+[E0] Final C_s ≈ 0.000 bps/Hz
+[E3] Final C_s ≈ 6.22 bps/Hz (±0.0%)
+
+============================================================
+E4: QRNG + Optimized Quantization Sweep
+============================================================
+  1-bit quant: KDR=0.2753, bits/round=440, efficiency=98.2%
+  2-bit quant: KDR=0.2867, bits/round=880, efficiency=98.2%
+  3-bit quant: KDR=0.3140, bits/round=1320, efficiency=98.2%
+  4-bit quant: KDR=0.3477, bits/round=1760, efficiency=98.2%
+
+============================================================
+Fig 8: PRNG-8bit Degradation vs. Eve SNR
+============================================================
+
+  Eve SNR = 5 dB...
+    Round     0  C_s=6.218
+    Round  1000  C_s=5.308
+    Round  2000  C_s=4.532
+    Round  3000  C_s=3.869
+    Round  4000  C_s=3.303
+
+  Eve SNR = 15 dB...
+    Round     0  C_s=6.218
+    Round  1000  C_s=1.279
+    Round  2000  C_s=0.263
+    Round  3000  C_s=0.054
+    Round  4000  C_s=0.011
+
+  Eve SNR = 25 dB...
+    Round     0  C_s=6.218
+    Round  1000  C_s=0.000
+    Round  2000  C_s=0.000
+    Round  3000  C_s=0.000
+    Round  4000  C_s=0.000
+
+============================================================
+Key Generation: QRNG → CSI → Cascade → Toeplitz → NIST
+============================================================
+
+Probing 5000 rounds...
+  Raw key bits: 8800000, KDR before: 0.3460
+  Running Cascade reconciliation...
+  KDR after Cascade: 0.0080, Leaked bits: 13788880
+  Final key length: 256 bits
+
+[NIST 800-90B] Entropy estimation...
+  MCV: 0.500 bits/byte
+  Collision: 0.796 bits/byte
+  Markov: 0.047 bits/byte
+  t-Tuple: 0.625 bits/byte
+
+[NIST 800-22] Full test suite...
+[NIST] Warning: Only 256 bits — NIST recommends ≥ 1,000,000 bits
+[NIST] Bitstream written: results/nist_bitstream.txt (256 bits)
+[NIST] Could not find finalAnalysisReport.txt in D:\学生指导\2023级博士\黄力\黄力论文\量子随机数论文\nist_sts\experiments\AlgorithmTesting
+           G E N E R A T O R    S E L E C T I O N 
+           ______________________________________
+
+    [0] Input File                 [1] Linear Congruential
+    [2] Quadratic Congruential I   [3] Quadratic Congruential II
+    [4] Cubic Congruential         [5] XOR
+    [6] Modular Exponentiation     [7] Blum-Blum-Shub
+    [8] Micali-Schnorr             [9] G Using SHA-1
+
+   Enter Choice: 
+
+		User Prescribed Input File: 
+File Error:  file results/nist_bitstream.txt could not be opened.
+
+  Passed: 0/0
+
+============================================================
+Lyapunov Scheduling: [O(1/V), O(V)] Trade-off
+============================================================
+  V=    1... delay=87.6 slots, cost=4.0
+  V=   10... delay=87.6 slots, cost=4.0
+  V=  100... delay=87.6 slots, cost=4.0
+  V= 1000... delay=87.6 slots, cost=4.0
+  V=10000... delay=87.6 slots, cost=4.0
+  Round-Robin... delay=12.0 slots, cost=4.0
+
+============================================================
+Total: 132.5s
+Results: D:\学生指导\2023级博士\黄力\黄力论文\量子随机数论文\simulation\results

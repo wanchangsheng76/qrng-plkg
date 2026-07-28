@@ -1,0 +1,17 @@
+
+[E1] PRNG-8bit
+  Candidates: 256, Rounds: 100
+  Pre-computing phases...
+  Running rounds...
+    t=   10  C_s=0.8479  correct=True  mse=9.87e-02
+    t=   20  C_s=1.2953  correct=True  mse=1.04e-01
+    t=   30  C_s=1.6740  correct=True  mse=1.02e-01
+    t=   40  C_s=1.9985  correct=True  mse=1.01e-01
+    t=   50  C_s=2.2798  correct=True  mse=1.01e-01
+    t=   60  C_s=2.5259  correct=True  mse=1.01e-01
+    t=   70  C_s=2.7431  correct=True  mse=1.00e-01
+    t=   80  C_s=2.9361  correct=True  mse=1.01e-01
+    t=   90  C_s=3.1088  correct=True  mse=1.02e-01
+[E1] Final C_s = 3.2494
+
+[E2] PRNG-256bit
